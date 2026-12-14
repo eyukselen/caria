@@ -1,27 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Blog | {{ .Site.Title }}</title>
-    {{ with resources.Get "css/main.css" }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ define "title" }}Blog | {{ .Site.Title }}{{ end }}
+
+{{ define "main" }}
+<h1>Blog</h1>
+<ul>
+    {{ range .Pages }}
+    <li>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <small>{{ .Date.Format "2 January 2006" }}</small>
+    </li>
+    {{ end }}
+</ul>
 {{ end }}
-</head>
-<body>
-    <header>
-        <a href="/">Home</a>
-    </header>
-    <main>
-        <h1>Blog</h1>
-        <ul>
-            {{ range .Pages }}
-            <li>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-                <small>{{ .Date.Format "2 January 2006" }}</small>
-            </li>
-            {{ end }}
-        </ul>
-    </main>
-</body>
-</html>

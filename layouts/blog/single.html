@@ -1,25 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ .Title }} | {{ .Site.Title }}</title>
-    {{ with resources.Get "css/main.css" }}
-    <link rel="stylesheet" href="{{ .RelPermalink }}">
+{{ define "main" }}
+<article>
+    <h1>{{ .Title }}</h1>
+    <small>{{ .Date.Format "2 January 2006" }}</small>
+    {{ .Content }}
+</article>
 {{ end }}
-</head>
-<body>
-    <header>
-        <a href="/">Home</a>
-    </header>
-
-    <main>
-        <article>
-            <h1>{{ .Title }}</h1>
-            <small>{{ .Date.Format "2 January 2006" }}</small>
-
-            {{ .Content }}
-        </article>
-    </main>
-</body>
-</html>
