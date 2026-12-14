@@ -1,0 +1,12 @@
+{{- $src := .Destination -}}
+{{- $u := urls.Parse .Destination -}}
+
+{{- if not $u.IsAbs -}}
+    {{- $path := path.Join .Page.File.Dir $u.Path -}}
+    {{- with resources.Get $path -}}
+        {{- $src = .RelPermalink -}}
+    {{- end -}}
+{{- end -}}
+
+<img src="{{ $src | safeURL }}" alt="{{ .Text }}"
+    {{- with .Title }} title="{{ . }}"{{ end }}>

@@ -1,0 +1,19 @@
+baseURL = 'https://caria.co.uk/'
+languageCode = 'en-us'
+title = 'Caria'
+
+[[module.mounts]]
+source = "README.md"
+target = "content/_index.md"
+
+[[module.mounts]]
+source = 'content'
+target = 'content'
+
+[[module.mounts]]
+source = 'assets'
+target = 'assets'
+
+[[module.mounts]]
+source = 'content/blog'
+target = 'assets/blog'
