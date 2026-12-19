@@ -1,9 +1,8 @@
-+++
-date = '2026-12-14T03:13:44Z'
-draft = false
-title = 'Hello, world — first post'
-+++
-
+---
+title: "Hello, world — first post"
+date: 2026-12-12
+description: Hello World! description 
+---
 # Hello World!
 This is the first page to try posts and test their format
 

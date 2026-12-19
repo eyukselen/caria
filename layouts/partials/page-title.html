@@ -1,0 +1,7 @@
+{{- $title := .Title -}}
+{{- if not $title -}}
+  {{- with findRE `(?m)^#\s+(.+)$` .RawContent 1 -}}
+    {{- $title = index . 0 | strings.TrimPrefix "# " | strings.TrimSpace | markdownify | plainify -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

@@ -5,7 +5,7 @@
 <ul>
     {{ range .Pages }}
     <li>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <a href="{{ .RelPermalink }}">{{ partial "page-title.html" . }} | {{ site.Title }}</a>
         <small>{{ .Date.Format "2 January 2006" }}</small>
     </li>
     {{ end }}
